@@ -1,0 +1,29 @@
+{
+  "last_updated": "2026-01-05T12:56:00",
+  "stocks": [
+    {
+      "symbol": "IFBAGRO.NS",
+      "name": "IFB Agro Industries Ltd",
+      "sector": "Agriculture",
+      "reason": "",
+      "target_price": 0.0,
+      "alerts_enabled": false
+    },
+    {
+      "symbol": "TATAMOTORS.NS",
+      "name": "Tata Motors Ltd - Passenger Vehicles",
+      "sector": "Auto",
+      "reason": "",
+      "target_price": 0.0,
+      "alerts_enabled": false
+    },
+    {
+      "symbol": "TATAMTRDVR.NS",
+      "name": "Tata Motors Ltd - Commercial Vehicles",
+      "sector": "Auto",
+      "reason": "",
+      "target_price": 0.0,
+      "alerts_enabled": false
+    }
+  ]
+}

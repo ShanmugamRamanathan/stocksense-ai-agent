@@ -1,0 +1,48 @@
+name: StockSense AI Daily
+
+on:
+  # Uncomment to run daily once your secrets are set
+  # schedule:
+    # 03:30 UTC = 09:00 AM IST
+  #   - cron: '30 3 * * *'
+  workflow_dispatch: # Allows manual trigger button for testing
+
+permissions:
+  contents: read
+
+jobs:
+  run-analysis:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Check out code
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # 2. Install Python
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12.7'
+        cache: 'pip'
+
+    # 3. Install Libraries
+    - name: Install dependencies
+      run: |
+        # 1. Install CPU-only PyTorch first (Small size: ~200MB vs 3GB)
+        pip install torch --index-url https://download.pytorch.org/whl/cpu
+        
+        # 2. Then install the rest
+        pip install -r requirements.txt
+
+    # 4. Run the Agent
+    - name: Run StockSense AI
+      env:
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
+        SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+        RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+      run: python main.py
+

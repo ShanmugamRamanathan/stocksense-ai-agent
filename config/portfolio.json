@@ -1,0 +1,30 @@
+{
+  "last_updated": "2026-01-01T00:00:00",
+  "total_invested": 30000,
+  "stocks": [
+    {
+      "symbol": "INFY.NS",
+      "name": "Infosys Ltd",
+      "quantity": 10,
+      "avg_price": 1000.0,
+      "sector": "IT",
+      "notes": "sample"
+    },
+    {
+      "symbol": "TCS.NS",
+      "name": "Tata Consultancy Services",
+      "quantity": 10,
+      "avg_price": 1000.0,
+      "sector": "IT",
+      "notes": "sample"
+    },
+    {
+      "symbol": "HDFCBANK.NS",
+      "name": "HDFC Bank Ltd",
+      "quantity": 10,
+      "avg_price": 1000.0,
+      "sector": "Banking",
+      "notes": "sample"
+    }
+  ]
+}
